@@ -8,12 +8,16 @@ NeuroCircuit 是結合腦波（EEG）與肌電（EMG）的電路解謎遊戲，�
 
 ## 1. Keyboard-only play｜鍵盤試玩
 
-No hardware or Python is required. Download and extract the repository, then open `NeuroCircuit_Keyboard.html` directly in a browser. Select a level, follow the tutorial, and use:
+**[Play NeuroCircuit｜立即線上試玩](https://hsiaocheng929.github.io/NeuroCircuit/NeuroCircuit_Keyboard.html)**
+
+No hardware, Python, or installation is required. Open the link above to play directly in your browser. You can also download and extract the repository, then open `NeuroCircuit_Keyboard.html` for offline play.
+
+Select a level, follow the tutorial, and use:
 
 - Right arrow (`→`): select the next wire／切換至下一個元件
 - Space or `R`: rotate the selected wire／旋轉元件
 
-不需要安裝任何套件或連接設備。下載並解壓縮後，直接開啟上述 HTML 檔案即可。
+不需要安裝任何套件或連接設備，直接點擊上方連結即可線上遊玩。若要離線遊玩，也可以下載並解壓縮本專案，再開啟 `NeuroCircuit_Keyboard.html`。
 
 ## 2. Live EEG / EMG control｜實體訊號操作
 
