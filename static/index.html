@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#102934" />
+  <title>NeuroCircuit｜電路解謎</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+ <div class="app-shell">
+  <header class="topbar">
+   <div class="brand"><div class="brand-mark">⚡</div><div><strong>NeuroCircuit</strong><small>生醫工程實驗 · Group 4</small></div></div>
+   <div class="top-status"><span id="modeBadge" class="tag">正在連線</span><span id="signalBadge" class="signal"><i></i>等待 EEG 訊號</span></div>
+  </header>
+
+  <main>
+   <section class="view" id="view-intro">
+     <div class="home-layout">
+       <div class="home-copy">
+         <div class="home-kicker">電路解謎</div>
+         <h1>NeuroCircuit</h1>
+         <p>選元件、轉方向，讓燈泡亮起來。</p>
+         <div class="difficulty-grid" aria-label="選擇遊戲難度">
+           <button class="difficulty-option" data-difficulty="easy"><span class="difficulty-caption">簡單</span><span class="difficulty-progress">0 / 3</span><span class="difficulty-icon">→</span></button>
+           <button class="difficulty-option" data-difficulty="medium"><span class="difficulty-caption">中等</span><span class="difficulty-progress">0 / 3</span><span class="difficulty-icon">→</span></button>
+           <button class="difficulty-option" data-difficulty="hard"><span class="difficulty-caption">困難</span><span class="difficulty-progress">0 / 3</span><span class="difficulty-icon">→</span></button>
+         </div>
+         <div class="home-actions home-secondary-actions">
+           <button class="secondary" id="openTutorial">玩法教學</button>
+           <button class="plain-action" id="beginPractice">快速校正</button>
+         </div>
+         <div class="home-note" id="homeVisitNote">第一次玩？開始遊戲時會先看簡短教學。</div>
+       </div>
+       <div class="home-board" aria-hidden="true">
+         <div class="home-board-name">電路解謎</div>
+         <div class="home-wires">
+           <div class="home-tile power">⚡</div>
+           <div class="home-line"></div>
+           <div class="home-tile wire-piece"><span></span></div>
+           <div class="home-line"></div>
+           <div class="home-tile wire-piece chosen"><span></span></div>
+           <div class="home-line"></div>
+           <div class="home-tile bulb">💡</div>
+         </div>
+         <div class="home-board-note">接通電路即可過關</div>
+       </div>
+     </div>
+   </section>
+
+   <section class="view hidden" id="view-levels">
+     <div class="level-picker">
+       <div class="level-picker-top"><button class="plain-action" id="backFromLevels">← 返回首頁</button><span>選擇關卡</span></div>
+       <h2 id="levelPickerTitle">簡單</h2>
+       <p id="levelPickerInfo">直接選擇想玩的關卡。</p>
+       <div id="levelCards" class="level-cards"></div>
+       <div class="level-note">每關皆可直接選擇，不必從第一關開始。</div>
+     </div>
+   </section>
+
+   <section class="view hidden" id="view-tutorial">
+     <div class="tutorial-page">
+       <div class="tutorial-top">
+         <button class="plain-action" id="tutorialBackHome">← 返回首頁</button>
+         <span id="tutorialCount">1 / 4</span>
+       </div>
+       <div class="tutorial-progress" id="tutorialProgress" aria-label="教學進度"></div>
+       <div class="tutorial-content">
+         <div class="tutorial-art" id="tutorialArt" aria-hidden="true"></div>
+         <h2 id="tutorialTitle"></h2>
+         <p id="tutorialText"></p>
+         <div class="tutorial-shortcut" id="tutorialShortcut"></div>
+       </div>
+       <div class="tutorial-actions">
+         <button class="secondary" id="tutorialPrevious">上一步</button>
+         <button class="primary" id="tutorialNext">知道了，下一步 →</button>
+       </div>
+       <button class="tutorial-skip" id="tutorialSkip">直接開始遊戲</button>
+     </div>
+   </section>
+
+   <section class="view hidden" id="view-mechanics">
+     <div class="mechanic-page">
+       <div class="tutorial-top"><button class="plain-action" id="mechanicBack">← 返回選關</button><span id="mechanicCount">1 / 1</span></div>
+       <div class="mechanic-symbol" id="mechanicSymbol" aria-hidden="true">➜</div>
+       <h2 id="mechanicTitle">單向導線</h2>
+       <p id="mechanicText">電流只能沿著箭頭前進。</p>
+       <button class="primary" id="mechanicNext">知道了，開始這關 →</button>
+     </div>
+   </section>
+
+   <section class="view hidden" id="view-calibrate">
+     <div class="section-heading compact-heading">
+       <h2>快速校正</h2>
+       <p>睜眼專注、閉眼放鬆，各錄製一次。建議每段 10 秒。</p>
+       <button class="plain-action" id="backFromCalibration">← 返回首頁</button></div>
+     <div class="two-col">
+       <article class="record-card">
+         <div class="record-head"><div><small>目前步驟</small><h3 id="recordPrompt">載入中…</h3></div><div class="record-counter" id="recordCounter">0/2</div></div>
+         <div class="buttonline" style="margin-bottom:12px"><label for="durationSelect">每種狀態錄製</label>
+           <select id="durationSelect" aria-label="選擇每種狀態錄製秒數"><option value="10" selected>10 秒（建議）</option><option value="5">5 秒（快速試用）</option></select></div>
+         <p id="recordHint">先睜眼專注，接著閉眼放鬆；閉眼段錄完會有語音提示。</p>
+         <div class="track"><div class="fill" id="recordProgress"></div></div>
+         <div class="record-stats"><span id="recordStatus">尚未開始</span><strong id="recordPercent">0%</strong></div>
+         <div class="buttonline"><button class="primary" id="startRecord">開始錄製</button>
+           <button class="secondary hidden" id="cancelRecord">取消本段</button>
+           <button class="primary hidden" id="trainModel">完成校正</button></div>
+         <div class="buttonline"><button class="secondary small" id="resetCalibration">重新校正</button>
+           <button class="secondary small" id="testSound">測試提示音 🔊</button></div>
+         <div class="mini-info">此步驟只估算建議門檻，不代表重新訓練模型。校正前請先連接 BrainLink。</div>
+       </article>
+       <article class="records-overview"><h3>錄製進度</h3>
+         <div class="overview-row"><span>① 睜眼專注 Focus</span><strong id="focusCount">0/1</strong></div><div id="focusDots" class="dots"></div>
+         <div class="overview-row"><span>② 閉眼放鬆 Relax</span><strong id="relaxCount">0/1</strong></div><div id="relaxDots" class="dots"></div>
+         <div class="notice subtle"><p>使用全班模型估算個人門檻。可在關卡內選用，這兩段錄製無法驗證準確率。</p></div>
+         <div id="calibrationResult" class="notice" style="margin-top:12px">校正結果會顯示在這裡。</div>
+         <div class="buttonline"><button id="goToGame" class="secondary">完成後進入遊戲 →</button></div>
+       </article>
+     </div>
+   </section>
+
+   <section class="view hidden" id="view-game">
+     <div class="game-head"><div><h2>電路解謎 <span id="levelName">簡單 1</span></h2><p id="levelDesc">選取順序：由左到右、由上到下，只選可旋轉元件。</p></div><button class="secondary compact" id="backToIntro">返回首頁</button></div>
+     <div class="game-layout">
+       <article class="board-card"><div class="board-top"><div><span class="dot-color teal"></span><span id="levelDifficulty">簡單</span><span> · 電源</span><span class="dot-color amber"></span><span>燈泡</span></div><span id="selectedBadge">目前選取元件 1/3</span></div>
+         <div class="board-wrap"><div class="circuit-board" id="circuitBoard"></div></div>
+         <div id="gameMessage" class="game-message">閉眼放鬆，持續達標後有語音提示並前進一格；睜眼專注可重新啟用。</div>
+         <div class="control-row"><button id="rotateBtn" class="control rotate"><span>⟳</span><div><strong>旋轉 90°</strong><small>EMG / 空白鍵</small></div></button><button id="moveBtn" class="control move"><span>⇥</span><div><strong>選下一格</strong><small>EEG / 方向鍵 →</small></div></button><button id="resetLevel" class="control reset"><span>↻</span><div><strong>本關重來</strong><small>不可回頭時使用</small></div></button></div>
+         <button id="finishChallenge" class="primary finish-challenge hidden">結束挑戰（或選完最後一格再前進一次）</button>
+       </article>
+       <aside class="game-side"><div class="level-stat"><div><small>關卡</small><strong id="levelNumber">01 / 03</strong></div><div><small>旋轉次數</small><strong id="turnCount">0</strong></div><div><small>經過時間</small><strong id="timeCount">00:00</strong></div><div id="bulbStat" class="hidden"><small>亮燈數</small><strong id="bulbCount">0 / 3</strong></div></div>
+         <div class="eeg-status"><div class="side-title">EEG 狀態 <span id="eegArmState">等待訊號</span></div><div class="meter-info"><span>專注</span><strong id="probFocus">—</strong></div><div class="meter"><div id="focusMeter" class="meter-fill"></div></div><div class="meter-info"><span>放鬆</span><strong id="probRelax">—</strong></div><div class="meter"><div id="relaxMeter" class="meter-fill coral"></div></div><small id="probHelp">持續放鬆前進，睜眼專注後可再次前進。</small><div style="margin-top:10px" class="buttonline"><button class="secondary small" id="testSoundGame">測試聲音 🔊</button></div></div>
+         <details id="tuning" hidden>
+           <summary>EEG 操作設定 <small>v0.5.1</small></summary>
+           <form id="tuneForm">
+             <div class="tuneGrid"><b>動作</b><b>門檻 %</b><b>持續秒數</b>
+             <span>放鬆前進</span><input aria-label="放鬆門檻" id="relax" required type="number" min="51" max="95" step="0.01">
+             <select aria-label="放鬆秒數" id="relax_s"></select>
+             <span>專注解鎖</span><input aria-label="專注門檻" id="focus" required type="number" min="51" max="95" step="0.01">
+             <select aria-label="專注秒數" id="focus_s"></select></div>
+             <div class="buttonline"><button type="button" id="defaults" class="secondary small">填入預設值</button><button type="button" id="suggest" class="secondary small">填入校正值</button></div>
+             <p id="tuneNote" role="status">套用後本次連線有效，計時重新開始。</p>
+             <button class="primary small">立即套用</button>
+           </form>
+         </details>
+         <div class="game-small-actions"><button class="secondary small" id="tutorialFromGame">玩法教學</button><button class="secondary small hidden" id="specialHelp">特殊元件說明</button></div>
+       </aside>
+     </div>
+   </section>
+  </main>
+  <footer><span>NeuroCircuit · Group 4</span><span>支援 EEG／EMG 與鍵盤操作</span></footer>
+  <div class="toast hidden" id="toast"></div>
+ </div>
+ <script src="/levels.js"></script>
+ <script src="/app.js"></script>
+</body>
+</html>
